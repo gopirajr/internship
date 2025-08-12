@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - College Resource Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #c1dfff, #e2ecff);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.3;
+      background: #1e3a8a;
+      animation: float linear infinite;
+    }
+
+    .circle:nth-child(1) { width: 80px; height: 80px; top: 90%; left: 10%; animation-duration: 8s; }
+    .circle:nth-child(2) { width: 100px; height: 100px; top: 100%; left: 20%; animation-duration: 10s; }
+    .circle:nth-child(3) { width: 60px; height: 60px; top: 95%; left: 30%; animation-duration: 7s; }
+    .circle:nth-child(4) { width: 120px; height: 120px; top: 100%; left: 40%; animation-duration: 9s; }
+    .circle:nth-child(5) { width: 90px; height: 90px; top: 98%; left: 50%; animation-duration: 6s; }
+    .circle:nth-child(6) { width: 70px; height: 70px; top: 99%; left: 60%; animation-duration: 8s; }
+    .circle:nth-child(7) { width: 85px; height: 85px; top: 100%; left: 70%; animation-duration: 9s; }
+    .circle:nth-child(8) { width: 95px; height: 95px; top: 97%; left: 80%; animation-duration: 7s; }
+    .circle:nth-child(9) { width: 110px; height: 110px; top: 100%; left: 90%; animation-duration: 11s; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+      100% { transform: translateY(-1300px) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+    <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+    <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-sky-900 text-white p-6 w-full shadow-md relative z-10">
+    <div class="flex flex-col md:flex-row justify-between items-center px-6">
+      <h1 class="text-3xl font-bold">College Resource Booking System</h1>
+      <nav class="mt-4 md:mt-0 flex gap-6 text-lg font-medium">
+        <a href="/home1" class="hover:text-sky-300 transition duration-300">Home</a>
+        <a href="/resources" class="hover:text-sky-300 transition duration-300">Resources</a>
+        <a href="/bookresources" class="hover:text-sky-300 transition duration-300">Book Now</a>
+        <a href="/booking_status" class="hover:text-sky-300 transition duration-300">My Bookings</a>
+        <a href="/admin" class="hover:text-sky-300 transition duration-300">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container max-w-7xl mx-auto px-4 py-12 relative z-10">
+    <div class="bg-white/90 rounded-2xl shadow-xl p-6 md:p-8 space-y-6 overflow-hidden text-sm md:text-base">
+      <h2 class="text-xl md:text-2xl font-bold text-center text-blue-900">
+        Admin Dashboard - Booking Approvals
+      </h2>
+
+      {% if bookings %}
+        <div class="overflow-x-auto">
+          <table class="w-full table-auto">
+            <thead class="bg-blue-600 text-white">
+              <tr>
+                <th class="px-4 py-2 text-left">Resource</th>
+                <th class="px-4 py-2 text-left">Name</th>
+                <th class="px-4 py-2 text-left">Email</th>
+                <th class="px-4 py-2 text-left">Date</th>
+                <th class="px-4 py-2 text-left">Time</th>
+                <th class="px-4 py-2 text-left">Reason</th>
+                <th class="px-4 py-2 text-left">Status</th>
+                <th class="px-4 py-2 text-left">Action</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-800">
+              {% for booking in bookings %}
+                <tr class="border-t hover:bg-blue-50 transition">
+                  <td class="px-4 py-2">{{ booking.resource_name }}</td>
+                  <td class="px-4 py-2">{{ booking.student_name }}</td>
+                  <td class="px-4 py-2">{{ booking.email }}</td>
+                  <td class="px-4 py-2">{{ booking.date }}</td>
+                  <td class="px-4 py-2">{{ booking.start_time }} - {{ booking.end_time }}</td>
+                  <td class="px-4 py-2">{{ booking.reason or 'N/A' }}</td>
+                  <td class="px-4 py-2 font-semibold {% if booking.status == 'Approved' %}text-green-600{% elif booking.status == 'Rejected' %}text-red-600{% else %}text-yellow-600{% endif %}">{{ booking.status }}</td>
+                  <td class="px-4 py-2">
+                    <form method="POST" class="flex flex-col gap-1">
+                      <input type="hidden" name="booking_id" value="{{ booking.booking_id }}">
+                      <button type="submit" class="bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700 transition text-sm">Update</button>
+                      <select name="status" class="p-1 border rounded text-sm">
+                        <option value="Pending" {% if booking.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="Approved" {% if booking.status == 'Approved' %}selected{% endif %}>Approved</option>
+                        <option value="Rejected" {% if booking.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                      </select>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-center text-gray-700 text-base">No bookings to review.</p>
+      {% endif %}
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white p-4 text-center relative z-10">
+    <p>ALAGAPPA UNIVERSITY<br>
+      If any doubt, contact our admin via mail: 
+      <a href="mailto:gopiraj.r01@gmail.com" class="underline">gopiraj.r01@gmail.com</a>
+    </p>
+    <p>© 2025 College Resource Booking System. All rights reserved.</p>
+  </footer>
+</body>
+</html>

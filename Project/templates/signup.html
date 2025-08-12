@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Sign Up - College Resource Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #c1dfff, #e2ecff);
+    }
+
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.3;
+      background: #1e3a8a;
+      animation: float linear infinite;
+    }
+
+    .circle:nth-child(1) { width: 80px; height: 80px; top: 90%; left: 10%; animation-duration: 8s; }
+    .circle:nth-child(2) { width: 100px; height: 100px; top: 100%; left: 20%; animation-duration: 10s; }
+    .circle:nth-child(3) { width: 60px; height: 60px; top: 95%; left: 30%; animation-duration: 7s; }
+    .circle:nth-child(4) { width: 120px; height: 120px; top: 100%; left: 40%; animation-duration: 9s; }
+    .circle:nth-child(5) { width: 90px; height: 90px; top: 98%; left: 50%; animation-duration: 6s; }
+    .circle:nth-child(6) { width: 70px; height: 70px; top: 99%; left: 60%; animation-duration: 8s; }
+    .circle:nth-child(7) { width: 85px; height: 85px; top: 100%; left: 70%; animation-duration: 9s; }
+    .circle:nth-child(8) { width: 95px; height: 95px; top: 97%; left: 80%; animation-duration: 7s; }
+    .circle:nth-child(9) { width: 110px; height: 110px; top: 100%; left: 90%; animation-duration: 11s; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+      100% { transform: translateY(-1300px) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+    <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+    <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-sky-900 text-white p-6 text-center relative z-10 shadow-lg">
+    <h1 class="text-2xl font-bold">College Resource Booking - Sign Up</h1>
+  </header>
+
+  <!-- Sign Up Form -->
+  <main class="flex items-center justify-center min-h-[80vh] px-4 relative z-10">
+    <div class="bg-white/90 rounded-2xl shadow-2xl p-8 w-full max-w-md space-y-6">
+      <h2 class="text-2xl font-bold text-center text-blue-900">Create Account</h2>
+      <p class="text-center text-gray-600">Register to start booking college resources</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="{{ 'bg-green-100 text-green-800' if category == 'success' else 'bg-red-100 text-red-700' }} px-4 py-2 rounded-md text-sm">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('signup') }}" class="space-y-4">
+        <input type="text" name="username" placeholder="Username" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
+        <input type="password" name="password" placeholder="Password" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
+        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-sky-400 text-white py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-sky-500 transition duration-300">
+          Sign Up
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-gray-700">
+        Already have an account?
+        <a href="{{ url_for('login') }}" class="text-blue-600 hover:underline">Log in</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center p-4 relative z-10 text-sm">
+    <p>ALAGAPPA UNIVERSITY <br> If any doubt, contact our admin via mail: 
+      <a href="mailto:gopiraj.r01@gmail.com" class="underline">gopiraj.r01@gmail.com</a>
+    </p>
+    <p>© 2025 College Resource Booking System. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.querySelector('form').addEventListener('submit', function (e) {
+      if (!this.checkValidity()) {
+        e.preventDefault();
+        alert("Please fill in all the required fields correctly.");
+      }
+    });
+  </script>
+</body>
+</html>
